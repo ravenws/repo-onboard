@@ -1,3 +1,4 @@
+import { detectFrameworks, usesTypeScript } from "./detect.js";
 import { readPackageJson } from "./package-json.js";
 import { formatScriptsTable } from "./scripts.js";
 
@@ -13,6 +14,11 @@ async function main(): Promise<void> {
     if (pkg.description) {
       console.log(`About:   ${pkg.description}`);
     }
+
+    const frameworks = detectFrameworks(pkg);
+    const language = usesTypeScript(pkg) ? "TypeScript" : "JavaScript";
+    const stack = frameworks.length > 0 ? frameworks.join(", ") : "Unknown";
+    console.log(`Stack:   ${stack} (${language})`);
 
     console.log("");
     console.log(formatScriptsTable(pkg.scripts));
