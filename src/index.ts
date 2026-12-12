@@ -1,3 +1,18 @@
-const toolName: string = "repo-onboard";
+import { readPackageJson } from "./package-json.js";
 
-console.log(`Hello from ${toolName}`);
+async function main(): Promise<void> {
+  // process.argv = ["node", "index.js", <first argument>, ...]
+  const folder = process.argv[2] ?? ".";
+
+  try {
+    const pkg = await readPackageJson(folder);
+    console.log(`Project: ${pkg.name ?? "(no name)"}`);
+    console.log(`Version: ${pkg.version ?? "(no version)"}`);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(`Error: ${message}`);
+    process.exitCode = 1;
+  }
+}
+
+main();
