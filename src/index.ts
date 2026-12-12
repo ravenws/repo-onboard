@@ -1,13 +1,22 @@
 import { detectFrameworks, usesTypeScript } from "./detect.js";
-import { readPackageJson } from "./package-json.js";
+import { fetchPackageJson, isGitHubUrl, parseGitHubUrl } from "./github.js";
+import { readPackageJson, type PackageJson } from "./package-json.js";
 import { formatScriptsTable } from "./scripts.js";
+
+// The input can be a local folder or a GitHub link.
+async function loadPackageJson(input: string): Promise<PackageJson> {
+  if (isGitHubUrl(input)) {
+    return fetchPackageJson(parseGitHubUrl(input));
+  }
+  return readPackageJson(input);
+}
 
 async function main(): Promise<void> {
   // process.argv = ["node", "index.js", <first argument>, ...]
-  const folder = process.argv[2] ?? ".";
+  const input = process.argv[2] ?? ".";
 
   try {
-    const pkg = await readPackageJson(folder);
+    const pkg = await loadPackageJson(input);
 
     console.log(`Project: ${pkg.name ?? "(no name)"}`);
     console.log(`Version: ${pkg.version ?? "(no version)"}`);

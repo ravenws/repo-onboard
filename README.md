@@ -2,7 +2,7 @@
 
 > Point it at a GitHub repository and get a short guide to start contributing: how to run it, where to start reading, and which issues fit a newcomer.
 
-**Status:** 🚧 Early development. Nothing to install yet. Follow the [roadmap](#roadmap) below.
+**Status:** 🚧 Early development. The first version works locally; it is not published to npm yet. See the [roadmap](#roadmap) below.
 
 ## The problem
 
@@ -18,21 +18,46 @@ The answers are usually scattered across `package.json`, `Dockerfile`, `.env.exa
 
 `repo-onboard` reads those files and puts the answers in one place.
 
-```bash
-# planned usage (v0.1)
-npx repo-onboard https://github.com/owner/repo
+```text
+$ npm run dev -- https://github.com/shadcn-ui/taxonomy
+
+Project: taxonomy
+Version: 0.2.0
+Stack:   Next.js, React (TypeScript)
+
+Script       Command
+-----------  ------------------------------------------
+dev          concurrently "contentlayer dev" "next dev"
+build        contentlayer build && next build
+...
 ```
 
-Planned output:
+What it shows today:
 
-- Detected stack (language, framework, package manager)
-- Available scripts (`dev`, `build`, `test`, ...) and what they do
-- Required environment variables
-- Suggested files to read first
+- Project name, version and description
+- Detected framework (Next.js, React, Vue, Svelte, Angular, Express, NestJS, ...) and language
+- Available npm scripts and the command each one runs
+
+Planned: required environment variables, Docker setup, and suggested files to read first.
+
+## Try it
+
+Requires [Node.js](https://nodejs.org) 20 or newer.
+
+```bash
+git clone https://github.com/ravenws/repo-onboard.git
+cd repo-onboard
+npm install
+
+npm run dev                                          # this project
+npm run dev -- ../some-local-project                 # any local folder
+npm run dev -- https://github.com/expressjs/express  # any public GitHub repo
+npm test                                             # run the unit tests
+```
 
 ## Roadmap
 
-- [ ] **v0.1:** CLI that detects the stack from `package.json` and lists scripts
+- [x] **v0.1:** CLI that detects the stack from `package.json` and lists scripts, for local folders and GitHub links
 - [ ] **v0.2:** Detect env vars (`.env.example`) and Docker setup; unit tests and CI
 - [ ] **v0.5:** Web app: paste a repo URL, get a shareable guide
 - [ ] **v1.0:** AI-written guide where every file it cites is checked to really exist
@@ -40,7 +65,7 @@ Planned output:
 
 ## Tech stack (planned)
 
-TypeScript · Node.js · Vitest · GitHub Actions, later Next.js and PostgreSQL
+TypeScript · Node.js · Vitest. Planned: GitHub Actions, Next.js and PostgreSQL.
 
 ## License
 
