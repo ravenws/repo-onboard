@@ -1,4 +1,5 @@
 import { readPackageJson } from "./package-json.js";
+import { formatScriptsTable } from "./scripts.js";
 
 async function main(): Promise<void> {
   // process.argv = ["node", "index.js", <first argument>, ...]
@@ -6,8 +7,15 @@ async function main(): Promise<void> {
 
   try {
     const pkg = await readPackageJson(folder);
+
     console.log(`Project: ${pkg.name ?? "(no name)"}`);
     console.log(`Version: ${pkg.version ?? "(no version)"}`);
+    if (pkg.description) {
+      console.log(`About:   ${pkg.description}`);
+    }
+
+    console.log("");
+    console.log(formatScriptsTable(pkg.scripts));
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error(`Error: ${message}`);
